@@ -1,0 +1,37 @@
+[-] Unloading mamba_install  1.2.2 
+[+] Loading mamba_install  1.2.2 
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/scipy/stats/_stats_py.py:3906: ConstantInputWarning: Each of the input arrays is constant;the F statistic is not defined or infinite
+  warnings.warn(stats.ConstantInputWarning(msg))
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1192: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if is_string_dtype(df[key]) and not is_categorical(df[key])
+... storing 'sample' as categorical
+... storing 'broad_celltype' as categorical
+... storing 'celltype' as categorical
+... storing 'Barcodes' as categorical
+... storing 'geo' as categorical
+... storing 'life' as categorical
+2025-07-16 15:53:57.472308: I tensorflow/core/platform/cpu_feature_guard.cc:151] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  SSE4.1 SSE4.2 AVX AVX2 AVX512F FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-07-16 16:25:55.266089: W tensorflow/python/util/util.cc:368] Sets are not currently considered sequences, but this may change in the future, so consider avoiding using them.
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1192: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if is_string_dtype(df[key]) and not is_categorical(df[key])
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/scanpy/plotting/_tools/scatterplots.py:378: UserWarning: No data for colormapping provided via 'c'. Parameters 'cmap' will be ignored
+  cax = scatter(
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/Cellcano/utils/_utils.py:201: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all axes decorations.
+  plt.tight_layout()
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1192: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if is_string_dtype(df[key]) and not is_categorical(df[key])
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1192: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if is_string_dtype(df[key]) and not is_categorical(df[key])

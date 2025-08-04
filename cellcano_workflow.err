@@ -1,0 +1,14 @@
+[-] Unloading mamba_install  1.2.2 
+[+] Loading mamba_install  1.2.2 
+2025-07-16 17:05:51.619242: I tensorflow/core/platform/cpu_feature_guard.cc:151] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  SSE4.1 SSE4.2 AVX AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):
+/data/hok3/conda/envs/cellcano/lib/python3.8/site-packages/anndata/_core/anndata.py:1094: FutureWarning: is_categorical is deprecated and will be removed in a future version. Use is_categorical_dtype instead.
+  if not is_categorical(df_full[k]):

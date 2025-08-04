@@ -1,0 +1,10 @@
+## cellcano training from human altas reference dataset (download bed files from GEO)
+## step 1-3 is used to create the full training data from human altas 
+## if we only need to subset some cell types for the training, we can go to step4 and step5 
+
+1. sort bed files with swarm_prepare_frag.sh
+2. run_cellcano_preprocess_batch.sh
+3. use merge_batch_cellcano.ipynb to merge all the results created from previous step
+4. use extract_celltype.data.R to prepare the metadata for select the target celltype 
+5. use cellcano_select_target_cell.ipynb and use the metatable created in step1 to select the target training dataset
+6. run_cellcano_training.sh
