@@ -1,35 +1,148 @@
 # Cellcano Pipeline Execution Guide (Cloud / Single Instance Version)
 
-This pipeline consists of environment setup, data preprocessing, model training, and model prediction. These scripts are modified to run on a standalone compute instance (like an AWS/GCP VM or a high-RAM workstation) rather than a Slurm HPC. Because you're processing on a single workspace, we've removed SLURM headers and `lscratch` data staging mechanics.
+This folder is a standalone, single-machine version of the Cellcano workflow. It is intended for a cloud VM or a large workstation where you do not have Slurm or `lscratch`, but still want the same three pipeline stages:
 
-## Step 0: Environment Setup (`00_install_cellcano.sh`)
-Initializes the required Conda environment (`cellcano`) and installs all necessary dependencies.
-* **Requirements**: You must have `conda` installed. 
-* **To run**: 
-  ```bash
-  source 00_install_cellcano.sh
-  ```
+1. install dependencies
+2. preprocess scATAC fragment files
+3. train a Cellcano model
+4. predict labels on a new dataset
 
-## Step 1: Data Preprocessing (`01_run_cellcano_preprocess.sh`)
-This script converts and preprocesses raw ATAC fragment files. 
-* **Prerequisite**: Update the `INPUT_DIR` within the script to point to the directory containing your uncompressed or gzipped fragment .tsv files. You can also increase the `THREADS` variable depending on your machine size.
-* **To run**: 
-  ```bash
-  bash 01_run_cellcano_preprocess.sh
-  ```
+## Before You Start
 
-## Step 2: Model Training (`02_run_cellcano_training.sh`)
-Trains the Cellcano model using the preprocessed output files and your provided metadata. 
-* **Prerequisite**: Ensure the paths (`INPUT_DIR`, `MODEL_PREFIX`, and `META_FILE`) align with the outputs generated in Step 1 and your target `.csv` layout.
-* **To run**: 
-  ```bash
-  bash 02_run_cellcano_training.sh
-  ```
+- Use a Linux machine or cloud VM with enough RAM and local disk for your fragment files and ArchR outputs.
+- Install Miniconda or Anaconda first.
+- Run all commands from this `cloud_version` directory.
+- These scripts assume the default genome build is `hg38`. Override `GENOME_BUILD` if your data uses another supported reference.
+- The scripts accept environment-variable overrides, so you do not have to edit paths inside the files.
 
-## Step 3: Model Prediction (`03_run_cellcano_predict.sh`)
-This script loads the trained model from Step 2 and runs predictions on a new target dataset.
-* **Prerequisite**: Ensure your test dataset has already passed through the initial `cellcano preprocess` command to generate test `ArchR_genescore` inputs. Set the `INPUT_DIR` and `MODEL_DIR` pointers accordingly.
-* **To run**:
-  ```bash
-  bash 03_run_cellcano_predict.sh
-  ```
+## Expected Input Layout
+
+The preprocessing step expects a directory of fragment-like inputs matching one of these patterns:
+
+- `*fragments.tsv.gz`
+- `*fragments.tsv`
+- `*.bam`
+
+A minimal working layout looks like this:
+
+```text
+cloud_version/
+├── 00_install_cellcano.sh
+├── 01_run_cellcano_preprocess.sh
+├── 02_run_cellcano_training.sh
+├── 03_run_cellcano_predict.sh
+├── fragments/
+│   ├── sample1_fragments.tsv.gz
+│   └── sample2_fragments.tsv.gz
+├── preproc_results/
+│   └── ArchR_genescore/
+│       ├── ArchR_genescore.mtx.gz
+│       ├── ArchR_genescore_barcodes.tsv
+│       └── ArchR_genescore_genes.tsv
+├── overlap_full_epi_cellcano_train_meta.csv
+└── test_preproc_results/
+    └── ArchR_genescore/
+        ├── ArchR_genescore.mtx.gz
+        ├── ArchR_genescore_barcodes.tsv
+        └── ArchR_genescore_genes.tsv
+```
+
+The training script does not create metadata for you. You must provide a metadata CSV that already matches the `Cellcano train` input requirement for your dataset.
+
+## Step 0: Install Cellcano
+
+This script creates a conda environment named `cellcano` by default, installs the pinned Python/R dependencies, and installs the `Cellcano` Python package.
+
+```bash
+bash 00_install_cellcano.sh
+```
+
+Optional overrides:
+
+```bash
+ENV_NAME=cellcano PYTHON_VERSION=3.8 bash 00_install_cellcano.sh
+```
+
+## Step 1: Preprocess Fragment Files
+
+Run preprocessing on your raw fragment files directory:
+
+```bash
+INPUT_DIR=./fragments \
+OUTPUT_DIR=./preproc_results \
+THREADS=16 \
+GENOME_BUILD=hg38 \
+bash 01_run_cellcano_preprocess.sh
+```
+
+What this step requires:
+
+- `INPUT_DIR` must exist.
+- `INPUT_DIR` must contain fragment inputs matching the patterns listed above.
+- `Cellcano` must already be installed in the selected conda environment.
+
+Expected output:
+
+- `OUTPUT_DIR/ArchR_genescore`
+
+## Step 2: Train a Model
+
+Run training on the preprocessed `ArchR_genescore` directory plus your metadata CSV:
+
+```bash
+INPUT_DIR=./preproc_results/ArchR_genescore \
+META_FILE=./overlap_full_epi_cellcano_train_meta.csv \
+MODEL_PREFIX=Hu_pro_tumor \
+MODEL_ROOT=./trained_model \
+bash 02_run_cellcano_training.sh
+```
+
+What this step requires:
+
+- `INPUT_DIR` must contain:
+  - `ArchR_genescore.mtx.gz`
+  - `ArchR_genescore_barcodes.tsv`
+  - `ArchR_genescore_genes.tsv`
+- `META_FILE` must exist and match the expected Cellcano training metadata schema.
+
+Expected output:
+
+- `./trained_model/<MODEL_PREFIX>/`
+
+## Step 3: Predict on a New Dataset
+
+Before prediction, preprocess the test dataset the same way as in Step 1 so you have another `ArchR_genescore` directory.
+
+```bash
+INPUT_DIR=./test_preproc_results/ArchR_genescore \
+MODEL_DIR=./trained_model/Hu_pro_tumor \
+MODEL_PREFIX=Hu_pro_tumor \
+OUTPUT_DIR=./predictions \
+bash 03_run_cellcano_predict.sh
+```
+
+What this step requires:
+
+- `INPUT_DIR` must contain the three `ArchR_genescore` files.
+- `MODEL_DIR` must contain the trained model file named `<MODEL_PREFIX>MLP_model`.
+
+Expected output:
+
+- `OUTPUT_DIR/<MODEL_PREFIX>_predictcelltypes.csv`
+
+## Common Failure Modes
+
+- `conda: command not found`
+  Install Miniconda/Anaconda and rerun `bash 00_install_cellcano.sh`.
+
+- `Cellcano CLI not found`
+  The `cellcano` environment is missing the package, or installation did not complete successfully.
+
+- `No supported input files found`
+  Your fragment directory does not contain files matching `*fragments.tsv.gz`, `*fragments.tsv`, or `*.bam`.
+
+- `Missing required training input`
+  Preprocessing did not produce a complete `ArchR_genescore` output directory, or `INPUT_DIR` is pointing to the wrong location.
+
+- `Trained model not found`
+  Check `MODEL_DIR`, `MODEL_PREFIX`, and whether the training step completed successfully.
