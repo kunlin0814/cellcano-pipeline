@@ -11,14 +11,18 @@
 #SBATCH --output=logs/preproc_%a.out
 #SBATCH --error=logs/preproc_%a.err
 
-##### 1) Activate environment & setup
+# Run Cellcano preprocessing as a Slurm array job. Each array task reads one
+# batch file, stages those fragment files into lscratch, runs preprocessing,
+# and copies the results back to permanent storage.
+
+##### 1) Activate environment and setup runtime dependencies
 cd /data/$USER
 ml mamba_install
 source myconda
 source /data/$USER/conda/etc/profile.d/conda.sh
 conda activate cellcano
 
-##### Paths
+##### 2) Define source, batch, output, and scratch paths
 SRC_DIR="/data/hok3/spatial_atac/cellcano/train_source/human_genome_atlas/frag_file"
 BATCH_DIR="/data/hok3/spatial_atac/cellcano/train_source/human_genome_atlas/batches"
 OUT_BASE="/data/hok3/spatial_atac/cellcano/train_source/human_genome_atlas/preproc_batches"
@@ -26,12 +30,12 @@ SCRATCH_DIR="/lscratch/$SLURM_JOB_ID"
 
 mkdir -p "$SCRATCH_DIR" "$OUT_BASE"
 
-##### 2) Pick up the pre-computed batch file
+##### 3) Pick up the pre-computed batch file for this array task
 BATCH_FILE="${BATCH_DIR}/batch_$(printf "%02d" $SLURM_ARRAY_TASK_ID)"
 TASK_NAME=$(basename "$BATCH_FILE")
 echo "[`date`] Task $SLURM_ARRAY_TASK_ID -> processing $TASK_NAME"
 
-##### 3) Stage fragment files into local scratch
+##### 4) Stage the fragment files for this batch into local scratch
 LOCAL_IN="$SCRATCH_DIR/preproc_${TASK_NAME}"
 LOCAL_OUT="$SCRATCH_DIR/out_${TASK_NAME}"
 mkdir -p "$LOCAL_IN" "$LOCAL_OUT"
@@ -46,14 +50,14 @@ done < "$BATCH_FILE"
 echo "Finish copying file to lscratch"
 echo "[`date`] Task $TASK_NAME: starting Cellcano preprocess"
 
-##### 4) Run Cellcano Preprocess
+##### 5) Run Cellcano preprocess on the staged files
 Cellcano preprocess \
   -i ${LOCAL_IN} \
   -o ${LOCAL_OUT} \
   -g hg38 \
   --threads $SLURM_CPUS_PER_TASK
 
-##### 5) Collect results
+##### 6) Copy the scratch outputs back to permanent storage
 DEST="$OUT_BASE/$TASK_NAME"
 mkdir -p "$DEST"
 cp -r ${SCRATCH_DIR} "$DEST"

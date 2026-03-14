@@ -10,7 +10,11 @@
 #SBATCH --output=logs/cellcano_training.out
 #SBATCH --error=logs/cellcano_training.err
 
-# 1) Define base paths
+# Train a Cellcano model on the HPC cluster. The script stages the
+# preprocessed ArchR genescore matrix into lscratch, runs training there,
+# and copies the trained model back to permanent storage.
+
+# 1) Define base paths and the model naming convention
 base="/data/hok3/spatial_atac/cellcano"
 model_prefix="Hu_pro_tumor"
 meta_file="overlap_full_epi_cellcano_train_meta.csv"
@@ -22,14 +26,14 @@ model_out_dir="${train_source_dir}/model/${model_prefix}"
 mkdir -p "${model_out_dir}"
 mkdir -p logs
 
-# 2) Load modules and activate env
+# 2) Load modules and activate the Cellcano conda environment
 cd /data/$USER
 ml mamba_install
 source myconda
 source /data/$USER/conda/etc/profile.d/conda.sh
 conda activate cellcano
 
-# 3) Define lscratch work dir
+# 3) Define the lscratch working directory for this Slurm job
 WORKDIR=/lscratch/$SLURM_JOB_ID
 cd "${WORKDIR}"
 
@@ -38,11 +42,11 @@ mkdir -p $WORKDIR
 mkdir -p "${WORKDIR}/model"
 mkdir -p "${WORKDIR}/FragmentFiles"
 
-# 4) Copy necessary input data to lscratch
+# 4) Copy the preprocessed training inputs into lscratch for local I/O
 echo "Copying input data to lscratch..."
 cp -r "$input_file_dir" "${WORKDIR}"
 
-# 5) Run Cellcano train
+# 5) Train the Cellcano model using the staged ArchR genescore input
 echo "Running Cellcano train..."
 Cellcano train \
   -i "${WORKDIR}/${model_prefix}/ArchR_genescore" \
@@ -50,7 +54,7 @@ Cellcano train \
   -o "${WORKDIR}/model/${model_prefix}" \
   --prefix "${model_prefix}"
 
-# 6) Copy trained model back to permanent storage
+# 6) Copy the trained model files back to permanent storage
 echo "Copying trained model back to permanent storage..."
 cp -r "${WORKDIR}/model/${model_prefix}/"* "${model_out_dir}/"
 
