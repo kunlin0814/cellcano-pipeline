@@ -1,11 +1,34 @@
 # Cellcano Pipeline Execution Guide (Cloud / Single Instance Version)
 
-This folder is a standalone, single-machine version of the Cellcano workflow. It is intended for a cloud VM or a large workstation where you do not have Slurm or `lscratch`, but still want the same three pipeline stages:
+This folder is a standalone, single-machine version of the Cellcano workflow. It is intended for a cloud VM or a large workstation where you do not have Slurm or `lscratch`, but still want the same pipeline stages:
 
-1. install dependencies
-2. preprocess scATAC fragment files
-3. train a Cellcano model
-4. predict labels on a new dataset
+1. Install dependencies
+2. Preprocess scATAC fragment files
+3. Train a Cellcano model
+4. Predict labels on a new dataset
+
+## Quick Start
+
+Run the entire pipeline with one command:
+
+```bash
+INPUT_DIR=./fragments \
+META_FILE=./meta.csv \
+MODEL_PREFIX=Hu_pro_tumor \
+bash run_pipeline.sh
+```
+
+Or skip the install step if Cellcano is already set up:
+
+```bash
+bash run_pipeline.sh --skip-install
+```
+
+Every script also supports `--help` for detailed usage:
+
+```bash
+bash 01_run_cellcano_preprocess.sh --help
+```
 
 ## Before You Start
 
@@ -31,6 +54,7 @@ cloud_version/
 ├── 01_run_cellcano_preprocess.sh
 ├── 02_run_cellcano_training.sh
 ├── 03_run_cellcano_predict.sh
+├── run_pipeline.sh
 ├── fragments/
 │   ├── sample1_fragments.tsv.gz
 │   └── sample2_fragments.tsv.gz
@@ -51,7 +75,7 @@ The training script does not create metadata for you. You must provide a metadat
 
 ## Step 0: Install Cellcano
 
-This script creates a conda environment named `cellcano` by default, installs the pinned Python/R dependencies, and installs the `Cellcano` Python package.
+This script creates a conda environment named `cellcano` by default, installs the pinned Python/R dependencies, and installs the `Cellcano` Python package. It verifies the installation at the end.
 
 ```bash
 bash 00_install_cellcano.sh
@@ -129,6 +153,24 @@ What this step requires:
 Expected output:
 
 - `OUTPUT_DIR/<MODEL_PREFIX>_predictcelltypes.csv`
+
+## Environment Variable Reference
+
+All scripts share these common variables:
+
+| Variable | Default | Used by |
+|---|---|---|
+| `ENV_NAME` | `cellcano` | All scripts |
+| `PYTHON_VERSION` | `3.8` | Step 0 only |
+| `INPUT_DIR` | varies per step | Steps 1, 2, 3 |
+| `OUTPUT_DIR` | varies per step | Steps 1, 3 |
+| `THREADS` | `16` | Step 1 |
+| `GENOME_BUILD` | `hg38` | Step 1 |
+| `META_FILE` | `./overlap_full_epi_cellcano_train_meta.csv` | Step 2 |
+| `MODEL_PREFIX` | `Hu_pro_tumor` | Steps 2, 3 |
+| `MODEL_ROOT` | `./trained_model` | Step 2 |
+| `MODEL_DIR` | `./trained_model/Hu_pro_tumor` | Step 3 |
+| `TRAINED_MODEL_PATH` | auto-derived | Step 3 |
 
 ## Common Failure Modes
 

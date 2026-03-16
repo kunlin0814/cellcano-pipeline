@@ -1,12 +1,44 @@
 #!/bin/bash
 # 00_install_cellcano.sh
-
+#
 # Create the Cellcano conda environment and install the pinned dependencies
 # needed for preprocessing, training, and prediction on a single machine.
+#
+# Usage:
+#   bash 00_install_cellcano.sh
+#   ENV_NAME=cellcano PYTHON_VERSION=3.8 bash 00_install_cellcano.sh
 
+# ── Print help if requested ─────────────────────────────────────────────────
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'HELP'
+Usage: bash 00_install_cellcano.sh
+
+Creates a conda environment and installs the Cellcano package with all
+Python, R, and Bioconductor dependencies.
+
+Environment variable overrides:
+  ENV_NAME         conda environment name        (default: cellcano)
+  PYTHON_VERSION   Python version to install     (default: 3.8)
+
+Examples:
+  bash 00_install_cellcano.sh
+  ENV_NAME=my_env PYTHON_VERSION=3.8 bash 00_install_cellcano.sh
+HELP
+  exit 0
+fi
+
+# ── Configurable defaults ───────────────────────────────────────────────────
 ENV_NAME="${ENV_NAME:-cellcano}"
 PYTHON_VERSION="${PYTHON_VERSION:-3.8}"
 
+echo "============================================================"
+echo "  Cellcano — Step 0: Install"
+echo "============================================================"
+echo "  Environment:      ${ENV_NAME}"
+echo "  Python version:   ${PYTHON_VERSION}"
+echo "------------------------------------------------------------"
+
+# ── Locate and initialise conda ─────────────────────────────────────────────
 # Make sure the current shell can use conda activation commands.
 if command -v conda >/dev/null 2>&1; then
   conda_base="$(conda info --base)"
@@ -37,20 +69,26 @@ fi
 INSTALLER="conda"
 if command -v mamba >/dev/null 2>&1; then
   INSTALLER="mamba"
+  echo "Using mamba for faster dependency solving."
 fi
 
+# ── Create or reuse the conda environment ────────────────────────────────────
 # Reuse the environment if it already exists; otherwise create it.
 if conda env list | awk '{print $1}' | grep -qx "${ENV_NAME}"; then
   echo "Using existing conda environment: ${ENV_NAME}"
 else
-  echo "Creating conda environment: ${ENV_NAME}"
+  echo "Creating conda environment: ${ENV_NAME} (python=${PYTHON_VERSION})..."
   conda create -n "${ENV_NAME}" "python=${PYTHON_VERSION}" -y
 fi
 
 conda activate "${ENV_NAME}"
 
+# ── Install dependencies ────────────────────────────────────────────────────
 # Install the core Python, R, and Bioconductor dependencies required by Cellcano.
+echo ""
 echo "Installing Cellcano dependencies with ${INSTALLER}..."
+SECONDS=0
+
 "${INSTALLER}" install -y -c conda-forge -c bioconda \
   anndata=0.7.4 \
   scanpy=1.8.2 \
@@ -65,9 +103,36 @@ echo "Installing Cellcano dependencies with ${INSTALLER}..."
   r-base=4.0 \
   r-archr
 
+echo "Dependency install took $((SECONDS / 60))m $((SECONDS % 60))s."
+
+# ── Install the Cellcano Python package ─────────────────────────────────────
 # Upgrade pip first, then install the Cellcano Python package itself.
+echo ""
+echo "Installing Cellcano Python package..."
 python -m pip install --upgrade pip
 python -m pip install --upgrade Cellcano
 
 # Remove cached package tarballs and index files to save disk space.
 conda clean --all --yes
+
+# ── Verify the installation ─────────────────────────────────────────────────
+echo ""
+echo "------------------------------------------------------------"
+echo "Verifying installation..."
+
+if command -v Cellcano >/dev/null 2>&1; then
+  echo "  Cellcano CLI:  found"
+else
+  echo "ERROR: Cellcano CLI not found after installation." >&2
+  echo "  Check the output above for errors and re-run this script." >&2
+  exit 1
+fi
+
+python -c "import cellcano; print('  cellcano version:', cellcano.__version__)" 2>/dev/null \
+  || echo "  (could not print version, but CLI is available)"
+
+echo ""
+echo "============================================================"
+echo "  Installation complete!"
+echo "  Next step:  bash 01_run_cellcano_preprocess.sh --help"
+echo "============================================================"
