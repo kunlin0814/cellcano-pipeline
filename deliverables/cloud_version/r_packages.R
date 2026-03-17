@@ -20,20 +20,6 @@ if (file.exists(lockfile)) {
   message("No renv.lock found, skipping restore.")
 }
 
-# ── Packages not yet in the lock file ────────────────────────────────────────
-# Once you run renv::snapshot() after installing these, move them into the lock
-# and remove the manual installs below.
-
-installed <- rownames(installed.packages())
-
-if (!"BiocManager" %in% installed) {
-  install.packages("BiocManager", repos = "https://cloud.r-project.org", quiet = TRUE)
-}
-
-if (!"rhdf5" %in% installed) {
-  BiocManager::install("rhdf5", ask = FALSE, update = FALSE)
-}
-
 # BSgenome.Hsapiens.UCSC.hg38 is installed on demand by ArchR at first run.
 
 message("R package installation complete.")

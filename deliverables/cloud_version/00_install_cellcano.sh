@@ -89,7 +89,7 @@ echo "Installing Cellcano dependencies..."
 SECONDS=0
 
 "${INSTALLER}" install -y -c conda-forge tensorflow=2.7.1
-"${INSTALLER}" install -y -c conda-forge r-base=4.0
+"${INSTALLER}" install -y -c conda-forge r-base=4.3
 #"${INSTALLER}" install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
 "${INSTALLER}" install -y \
   -c conda-forge \
