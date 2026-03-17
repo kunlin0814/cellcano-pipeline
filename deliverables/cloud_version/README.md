@@ -14,7 +14,7 @@ Run the entire pipeline with one command:
 ```bash
 INPUT_DIR=./fragments \
 META_FILE=./meta.csv \
-MODEL_PREFIX=Hu_pro_tumor \
+MODEL_PREFIX=full_epi_curated_human_atlas \
 bash run_pipeline.sh
 ```
 
@@ -116,8 +116,8 @@ Run training on the preprocessed `ArchR_genescore` directory plus your metadata 
 ```bash
 INPUT_DIR=./preproc_results/ArchR_genescore \
 META_FILE=./overlap_full_epi_cellcano_train_meta.csv \
-MODEL_PREFIX=Hu_pro_tumor \
-MODEL_ROOT=./trained_model \
+MODEL_PREFIX=full_epi_curated_human_atlas \
+MODEL_ROOT=./model \
 bash 02_run_cellcano_training.sh
 ```
 
@@ -131,7 +131,7 @@ What this step requires:
 
 Expected output:
 
-- `./trained_model/<MODEL_PREFIX>/`
+- `./model/<MODEL_PREFIX>/`
 
 ## Step 3: Predict on a New Dataset
 
@@ -139,8 +139,8 @@ Before prediction, preprocess the test dataset the same way as in Step 1 so you 
 
 ```bash
 INPUT_DIR=./test_preproc_results/ArchR_genescore \
-MODEL_DIR=./trained_model/Hu_pro_tumor \
-MODEL_PREFIX=Hu_pro_tumor \
+MODEL_DIR=./model/full_epi_curated_human_atlas \
+MODEL_PREFIX=full_epi_curated_human_atlas \
 OUTPUT_DIR=./predictions \
 bash 03_run_cellcano_predict.sh
 ```
@@ -167,10 +167,10 @@ All scripts share these common variables:
 | `THREADS` | `16` | Step 1 |
 | `GENOME_BUILD` | `hg38` | Step 1 |
 | `META_FILE` | `./overlap_full_epi_cellcano_train_meta.csv` | Step 2 |
-| `MODEL_PREFIX` | `Hu_pro_tumor` | Steps 2, 3 |
-| `MODEL_ROOT` | `./trained_model` | Step 2 |
-| `MODEL_DIR` | `./trained_model/Hu_pro_tumor` | Step 3 |
-| `TRAINED_MODEL_PATH` | auto-derived | Step 3 |
+| `MODEL_PREFIX` | `full_epi_curated_human_atlas` | Steps 2, 3 |
+| `MODEL_ROOT` | `./model` | Step 2 |
+| `MODEL_DIR` | `./model/full_epi_curated_human_atlas` | Step 3 |
+| `MODEL_PATH` | auto-derived | Step 3 |
 
 ## Common Failure Modes
 
