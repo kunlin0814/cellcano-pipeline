@@ -115,8 +115,8 @@ echo "------------------------------------------------------------"
 echo "Preprocessing finished in $((SECONDS / 60))m $((SECONDS % 60))s."
 
 # ── Verify outputs ──────────────────────────────────────────────────────────
-if [[ -f "${OUTPUT_DIR}/ArchR_genescore/ArchR_genescore.mtx.gz" ]]; then
-  echo "Output verified: ${OUTPUT_DIR}/ArchR_genescore/"
+if [[ -f "${OUTPUT_DIR}/ArchR_genescore.mtx.gz" ]]; then
+  echo "Output verified: ${OUTPUT_DIR}/ArchR_genescore.mtx.gz"
 else
   echo "WARNING: Expected output file not found." >&2
   echo "  Check ${OUTPUT_DIR} for results and review log output above." >&2
