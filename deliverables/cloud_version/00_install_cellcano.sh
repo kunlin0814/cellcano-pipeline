@@ -102,7 +102,9 @@ SECONDS=0
   protobuf=3.20.3 \
   r-devtools \
   r-cairo \
-  bioconductor-rhdf5
+  r-biocmanager \
+  bioconductor-rhdf5 \
+  bioconductor-bsgenome.hsapiens.ucsc.hg38
 "${INSTALLER}" install -y bioconda::r-archr
 pip install --upgrade Cellcano
 
@@ -124,7 +126,7 @@ else
   exit 1
 fi
 
-python -c "import cellcano; print('  cellcano version:', cellcano.__version__)" 2>/dev/null \
+python -c "import Cellcano; print('  cellcano version:', cellcano.__version__)" 2>/dev/null \
   || echo "  (could not print version, but CLI is available)"
 
 echo ""
