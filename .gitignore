@@ -5,5 +5,10 @@ CLAUDE.md
 # OS junk
 .DS_Store
 
+# SLURM/HPC outputs
+*.err
+*.out
+logs/
+
 # Generated swarm files
 *.swarm

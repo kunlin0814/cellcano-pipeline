@@ -1,5 +1,0 @@
-[Sat Jul  5 22:39:59 EDT 2025] Task 1 → processing batch_01
-Finish copying file to lscratch
-[Sat Jul  5 22:39:59 EDT 2025] Task batch_01: starting Cellcano preprocess
-User input arguments:  Namespace(cmd_choice='preprocess', genome='hg38', input_dir='/lscratch/61931706/preproc_batch_01', output_dir='/lscratch/61931706/out_batch_01', sample_names=None, threads=32)
-[Sat Jul  5 22:40:03 EDT 2025] Task batch_01 complete; outputs in /data/hok3/spatial_atac/cellcano/train_source/Hu_pro_tumor/preproc_batches/batch_01
