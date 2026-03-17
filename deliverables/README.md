@@ -42,3 +42,27 @@ This script loads the trained model from Step 3 and runs predictions on a new ta
   ```bash
   sbatch 04_run_cellcano_predict.sh
   ```
+
+---
+
+## Appendix: Modifying Cellcano Parameters
+
+If you need to change default Cellcano parameters (e.g., model hyperparameters, preprocessing thresholds), install it in **editable mode** so edits take effect immediately without reinstalling.
+
+### Find the installed package location (standard install)
+```bash
+python -c "import cellcano; print(cellcano.__file__)"
+# e.g. /opt/anaconda3/envs/cellcano/lib/python3.9/site-packages/cellcano/__init__.py
+```
+
+### Switch to editable install (recommended for customization)
+```bash
+conda activate cellcano
+pip uninstall cellcano -y
+
+git clone https://github.com/marvinquiet/Cellcano.git ~/tools/Cellcano
+cd ~/tools/Cellcano
+pip install -e .
+```
+
+After this, edit files directly under `~/tools/Cellcano/cellcano/` — changes are live immediately with no reinstall needed.
