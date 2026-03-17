@@ -37,10 +37,11 @@ fi
 
 # ── Configurable defaults ───────────────────────────────────────────────────
 ENV_NAME="${ENV_NAME:-cellcano}"
-INPUT_DIR="${INPUT_DIR:-./fragments}"
-OUTPUT_DIR="${OUTPUT_DIR:-./preproc_results}"
+INPUT_DIR="${INPUT_DIR:-/root/fragments}"
+OUTPUT_DIR="${OUTPUT_DIR:-/root/preproc_results}"
 THREADS="${THREADS:-16}"
 GENOME_BUILD="${GENOME_BUILD:-hg38}"
+
 
 echo "============================================================"
 echo "  Cellcano — Step 1: Preprocess"
