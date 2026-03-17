@@ -101,12 +101,16 @@ SECONDS=0
   numpy=1.19.2 \
   protobuf=3.20.3 \
   r-devtools \
-  r-cairo \
-  r-biocmanager \
-  bioconductor-rhdf5 \
-  bioconductor-bsgenome.hsapiens.ucsc.hg38
+  r-cairo
 "${INSTALLER}" install -y bioconda::r-archr
 pip install --upgrade Cellcano
+
+# ── Install R packages directly via R (faster than conda for CRAN/Bioconductor) ─
+echo ""
+echo "Installing R packages from r_packages.R..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+R_BIN="$(conda run -n "${ENV_NAME}" which R)"
+"${R_BIN}" --vanilla --quiet -f "${SCRIPT_DIR}/r_packages.R"
 
 conda clean --all --yes
 if command -v mamba >/dev/null 2>&1; then
