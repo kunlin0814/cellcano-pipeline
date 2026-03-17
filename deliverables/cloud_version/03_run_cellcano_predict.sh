@@ -29,7 +29,7 @@ Required files in INPUT_DIR:
   ArchR_genescore_genes.tsv
 
 Example:
-  INPUT_DIR=./test_preproc_results/ArchR_genescore \
+  INPUT_DIR=./test_preproc_results \
   MODEL_DIR=./trained_model/Hu_pro_tumor \
   MODEL_PREFIX=Hu_pro_tumor \
   OUTPUT_DIR=./predictions \
@@ -40,10 +40,10 @@ fi
 
 # ── Configurable defaults ───────────────────────────────────────────────────
 ENV_NAME="${ENV_NAME:-cellcano}"
-INPUT_DIR="${INPUT_DIR:-./root/preproc_results/ArchR_genescore}"
-MODEL_DIR="${MODEL_DIR:-./root/model/full_epi_curated_human_atlas}"
+INPUT_DIR="${INPUT_DIR:-/root/preproc_results}"
+MODEL_DIR="${MODEL_DIR:-/root/model/full_epi_curated_human_atlas}"
 MODEL_PREFIX="${MODEL_PREFIX:-full_epi_curated_human_atlas}"
-OUTPUT_DIR="${OUTPUT_DIR:-./predictions}"
+OUTPUT_DIR="${OUTPUT_DIR:-/root/predictions}"
 TRAINED_MODEL_PATH="${TRAINED_MODEL_PATH:-${MODEL_DIR}/${MODEL_PREFIX}MLP_model}"
 
 echo "============================================================"
