@@ -32,9 +32,6 @@ pip install --upgrade Cellcano
 conda clean --all --yes
 mamba clean --all --yes
 
-congent
-spatial_atac_env
-
 conda install -c conda-forge tensorflow=2.7.1
 conda install -c bioconda bioconductor-rhdf5 ## this will install R rhdf5 package which is another prerequisite for installing ArchR
 conda install bioconda::r-archr
