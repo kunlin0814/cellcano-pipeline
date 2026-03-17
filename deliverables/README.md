@@ -47,15 +47,25 @@ This script loads the trained model from Step 3 and runs predictions on a new ta
 
 ## Appendix: Modifying Cellcano Parameters
 
-If you need to change default Cellcano parameters (e.g., model hyperparameters, preprocessing thresholds), install it in **editable mode** so edits take effect immediately without reinstalling.
+If you need to change default Cellcano parameters (e.g., model hyperparameters, preprocessing thresholds), there are two options depending on how Cellcano is installed.
 
-### Find the installed package location (standard install)
+### Option 1: Locate scripts from a standard install
+
+Use this to find and directly edit the installed package files:
+
 ```bash
-python -c "import cellcano; print(cellcano.__file__)"
-# e.g. /opt/anaconda3/envs/cellcano/lib/python3.9/site-packages/cellcano/__init__.py
+conda activate cellcano
+pip show cellcano
+# Look for the "Location:" field, e.g.:
+# Location: /opt/anaconda3/envs/cellcano/lib/python3.9/site-packages
 ```
 
-### Switch to editable install (recommended for customization)
+The Cellcano source scripts are under `<Location>/cellcano/`.
+
+### Option 2: Switch to an editable install (recommended)
+
+Editable mode links the package directly to a local clone, so any edits take effect immediately without reinstalling:
+
 ```bash
 conda activate cellcano
 pip uninstall cellcano -y
