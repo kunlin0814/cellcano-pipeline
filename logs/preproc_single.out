@@ -1,0 +1,9 @@
+[Sun Jul  6 09:30:23 EDT 2025] starting Cellcano preprocess
+User input arguments:  Namespace(cmd_choice='preprocess', genome='hg38', input_dir='/data/hok3/spatial_atac/cellcano/train_source/Hu_pro_tumor/frag_file', output_dir='/data/hok3/spatial_atac/cellcano/train_source/Hu_pro_tumor/preproc_batches/out_single', sample_names=None, threads=32)
+Following files will be processed: 
+ /data/hok3/spatial_atac/cellcano/train_source/Hu_pro_tumor/frag_file/hu_pro_atac_fragments.tsv.gz
+Following samples will be preprocessed: hu_pro_atac 
+
+
+Output will be written to /data/hok3/spatial_atac/cellcano/train_source/Hu_pro_tumor/preproc_batches/out_single
+[Sun Jul  6 12:13:33 EDT 2025] Cellcano preprocess completed
