@@ -78,18 +78,21 @@ if conda env list | awk '{print $1}' | grep -qx "${ENV_NAME}"; then
   echo "Using existing conda environment: ${ENV_NAME}"
 else
   echo "Creating conda environment: ${ENV_NAME} (python=${PYTHON_VERSION})..."
-  conda create -n "${ENV_NAME}" "python=${PYTHON_VERSION}" -y
+  conda create -n "${ENV_NAME}" python="${PYTHON_VERSION}" -y
 fi
 
 conda activate "${ENV_NAME}"
 
 # ── Install dependencies ────────────────────────────────────────────────────
-# Install the core Python, R, and Bioconductor dependencies required by Cellcano.
 echo ""
-echo "Installing Cellcano dependencies with ${INSTALLER}..."
+echo "Installing Cellcano dependencies..."
 SECONDS=0
 
-"${INSTALLER}" install -y -c conda-forge -c bioconda \
+conda install -y -c conda-forge tensorflow==2.7.1
+#"${INSTALLER}" install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
+"${INSTALLER}" install -y \
+  -c conda-forge \
+  -c bioconda \
   anndata=0.7.4 \
   scanpy=1.8.2 \
   h5py=2.10.0 \
@@ -98,22 +101,19 @@ SECONDS=0
   protobuf=3.20.3 \
   r-devtools \
   r-cairo \
-  bioconductor-rhdf5 \
-  tensorflow=2.7.1 \
-  r-base=4.0 \
-  r-archr
+  bioconductor-rhdf5
+"${INSTALLER}" install -y bioconda::r-archr
+pip install Cellcano
+pip install --upgrade Cellcano
 
-echo "Dependency install took $((SECONDS / 60))m $((SECONDS % 60))s."
-
-# ── Install the Cellcano Python package ─────────────────────────────────────
-# Upgrade pip first, then install the Cellcano Python package itself.
-echo ""
-echo "Installing Cellcano Python package..."
-python -m pip install --upgrade pip
-python -m pip install --upgrade Cellcano
-
-# Remove cached package tarballs and index files to save disk space.
+# ml CUDA/11.2
+# ml cuDNN/8.1.0.77
 conda clean --all --yes
+if command -v mamba >/dev/null 2>&1; then
+  mamba clean --all --yes
+fi
+
+
 
 # ── Verify the installation ─────────────────────────────────────────────────
 echo ""
