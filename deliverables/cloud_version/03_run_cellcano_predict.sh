@@ -116,7 +116,7 @@ echo "Starting Cellcano predict..."
 SECONDS=0
 
 Cellcano predict \
-  -i "${INPUT_DIR}" \
+  -i "${INPUT_DIR}/ArchR_genescore" \
   --trained_model "${TRAINED_MODEL_PATH}" \
   -o "${OUTPUT_DIR}" \
   --prefix "${MODEL_PREFIX}_predict"
