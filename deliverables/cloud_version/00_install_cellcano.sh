@@ -88,7 +88,8 @@ echo ""
 echo "Installing Cellcano dependencies..."
 SECONDS=0
 
-conda install -y -c conda-forge tensorflow==2.7.1
+"${INSTALLER}" install -y -c conda-forge tensorflow=2.7.1
+"${INSTALLER}" install -y -c conda-forge r-base=4.0
 #"${INSTALLER}" install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
 "${INSTALLER}" install -y \
   -c conda-forge \
@@ -103,17 +104,12 @@ conda install -y -c conda-forge tensorflow==2.7.1
   r-cairo \
   bioconductor-rhdf5
 "${INSTALLER}" install -y bioconda::r-archr
-pip install Cellcano
 pip install --upgrade Cellcano
 
-# ml CUDA/11.2
-# ml cuDNN/8.1.0.77
 conda clean --all --yes
 if command -v mamba >/dev/null 2>&1; then
   mamba clean --all --yes
 fi
-
-
 
 # ── Verify the installation ─────────────────────────────────────────────────
 echo ""
