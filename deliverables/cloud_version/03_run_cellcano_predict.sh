@@ -5,7 +5,7 @@
 # trained model and write the predicted cell type labels to OUTPUT_DIR.
 #
 # Usage:
-#   INPUT_DIR=./test_preproc_results/ArchR_genescore MODEL_DIR=./trained_model/Hu_pro_tumor bash 03_run_cellcano_predict.sh
+#   INPUT_DIR=~/preproc_results MODEL_DIR=~/model/full_epi_curated_human_atlas bash 03_run_cellcano_predict.sh
 
 # ── Print help if requested ─────────────────────────────────────────────────
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
@@ -17,10 +17,10 @@ Cellcano MLP model.
 
 Environment variable overrides:
   ENV_NAME             conda environment name                     (default: cellcano)
-  INPUT_DIR            path to test ArchR_genescore directory      (default: ./test_preproc_results/ArchR_genescore)
-  MODEL_DIR            directory containing the trained model      (default: ./trained_model/Hu_pro_tumor)
-  MODEL_PREFIX         prefix used during training                 (default: Hu_pro_tumor)
-  OUTPUT_DIR           where to write prediction results           (default: ./predictions)
+  INPUT_DIR            preprocessed results directory              (default: ~/preproc_results)
+  MODEL_DIR            directory containing the trained model      (default: ~/model/full_epi_curated_human_atlas)
+  MODEL_PREFIX         prefix used during training                 (default: full_epi_curated_human_atlas)
+  OUTPUT_DIR           where to write prediction results           (default: ~/predictions)
   TRAINED_MODEL_PATH   full path to model file (auto-derived if not set)
 
 Required files in INPUT_DIR:
@@ -29,10 +29,10 @@ Required files in INPUT_DIR:
   ArchR_genescore_genes.tsv
 
 Example:
-  INPUT_DIR=./test_preproc_results \
-  MODEL_DIR=./trained_model/Hu_pro_tumor \
-  MODEL_PREFIX=Hu_pro_tumor \
-  OUTPUT_DIR=./predictions \
+  INPUT_DIR=~/preproc_results \
+  MODEL_DIR=~/model/full_epi_curated_human_atlas \
+  MODEL_PREFIX=full_epi_curated_human_atlas \
+  OUTPUT_DIR=~/predictions \
   bash 03_run_cellcano_predict.sh
 HELP
   exit 0
