@@ -5,7 +5,7 @@
 # the matching metadata CSV that contains the training labels.
 #
 # Usage:
-#   INPUT_DIR=./preproc_results/ArchR_genescore META_FILE=./meta.csv bash 02_run_cellcano_training.sh
+#   INPUT_DIR=~/preproc_results META_FILE=~/overlap_full_epi_cellcano_train_meta.csv bash 02_run_cellcano_training.sh
 
 # ── Print help if requested ─────────────────────────────────────────────────
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
@@ -17,10 +17,10 @@ a metadata CSV with training labels.
 
 Environment variable overrides:
   ENV_NAME       conda environment name                       (default: cellcano)
-  INPUT_DIR      path to ArchR_genescore directory            (default: ./preproc_results/ArchR_genescore)
-  META_FILE      metadata CSV with training labels            (default: ./overlap_full_epi_cellcano_train_meta.csv)
-  MODEL_PREFIX   prefix for output model files                (default: Hu_pro_tumor)
-  MODEL_ROOT     root directory for saving trained models     (default: ./trained_model)
+  INPUT_DIR      preprocessed results directory              (default: ~/preproc_results)
+  META_FILE      metadata CSV with training labels            (default: ~/overlap_full_epi_cellcano_train_meta.csv)
+  MODEL_PREFIX   prefix for output model files                (default: full_epi_curated_human_atlas)
+  MODEL_ROOT     root directory for saving trained models     (default: ~/model)
 
 Required files in INPUT_DIR:
   ArchR_genescore.mtx.gz
@@ -28,9 +28,10 @@ Required files in INPUT_DIR:
   ArchR_genescore_genes.tsv
 
 Example:
-  INPUT_DIR=./preproc_results/ArchR_genescore \
-  META_FILE=./overlap_full_epi_cellcano_train_meta.csv \
-  MODEL_PREFIX=Hu_pro_tumor \
+  INPUT_DIR=~/preproc_results \
+  META_FILE=~/overlap_full_epi_cellcano_train_meta.csv \
+  MODEL_PREFIX=full_epi_curated_human_atlas \
+  MODEL_ROOT=~/model \
   bash 02_run_cellcano_training.sh
 HELP
   exit 0
@@ -38,10 +39,10 @@ fi
 
 # ── Configurable defaults ───────────────────────────────────────────────────
 ENV_NAME="${ENV_NAME:-cellcano}"
-INPUT_DIR="${INPUT_DIR:-./preproc_results/ArchR_genescore}"
-META_FILE="${META_FILE:-./overlap_full_epi_cellcano_train_meta.csv}"
-MODEL_PREFIX="${MODEL_PREFIX:-Hu_pro_tumor}"
-MODEL_ROOT="${MODEL_ROOT:-./trained_model}"
+INPUT_DIR="${INPUT_DIR:-~/preproc_results}"
+META_FILE="${META_FILE:-~/overlap_full_epi_cellcano_train_meta.csv}"
+MODEL_PREFIX="${MODEL_PREFIX:-full_epi_curated_human_atlas}"
+MODEL_ROOT="${MODEL_ROOT:-~/model}"
 MODEL_OUT_DIR="${MODEL_ROOT}/${MODEL_PREFIX}"
 
 echo "============================================================"

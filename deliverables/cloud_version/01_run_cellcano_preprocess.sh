@@ -5,7 +5,7 @@
 # generate an ArchR genescore matrix for downstream training or prediction.
 #
 # Usage:
-#   INPUT_DIR=./fragments OUTPUT_DIR=./preproc_results bash 01_run_cellcano_preprocess.sh
+#   INPUT_DIR=~/fragments OUTPUT_DIR=~/preproc_results bash 01_run_cellcano_preprocess.sh
 
 # ── Print help if requested ─────────────────────────────────────────────────
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
@@ -17,8 +17,8 @@ an ArchR genescore matrix (mtx.gz + barcodes + genes).
 
 Environment variable overrides:
   ENV_NAME       conda environment name                  (default: cellcano)
-  INPUT_DIR      directory containing fragment files      (default: ./fragments)
-  OUTPUT_DIR     where to write preprocessing results     (default: ./preproc_results)
+  INPUT_DIR      directory containing fragment files      (default: ~/fragments)
+  OUTPUT_DIR     where to write preprocessing results     (default: ~/preproc_results)
   THREADS        number of threads for processing         (default: 16)
   GENOME_BUILD   genome reference build                   (default: hg38)
 
@@ -26,8 +26,8 @@ Supported input file types in INPUT_DIR:
   *fragments.tsv.gz    *fragments.tsv    *.bam
 
 Example:
-  INPUT_DIR=./fragments \
-  OUTPUT_DIR=./preproc_results \
+  INPUT_DIR=~/fragments \
+  OUTPUT_DIR=~/preproc_results \
   THREADS=8 \
   GENOME_BUILD=hg38 \
   bash 01_run_cellcano_preprocess.sh

@@ -12,8 +12,8 @@ This folder is a standalone, single-machine version of the Cellcano workflow. It
 Run the entire pipeline with one command:
 
 ```bash
-INPUT_DIR=./fragments \
-META_FILE=./meta.csv \
+INPUT_DIR=~/fragments \
+META_FILE=~/overlap_full_epi_cellcano_train_meta.csv \
 MODEL_PREFIX=full_epi_curated_human_atlas \
 bash run_pipeline.sh
 ```
@@ -117,7 +117,7 @@ Run training on the preprocessed results directory plus your metadata CSV:
 INPUT_DIR=~/preproc_results \
 META_FILE=~/overlap_full_epi_cellcano_train_meta.csv \
 MODEL_PREFIX=full_epi_curated_human_atlas \
-MODEL_ROOT=~/trained_model \
+MODEL_ROOT=~/model \
 bash 02_run_cellcano_training.sh
 ```
 
@@ -131,11 +131,11 @@ What this step requires:
 
 Expected output:
 
-- `./trained_model/<MODEL_PREFIX>/`
+- `~/model/<MODEL_PREFIX>/`
 
 ## Step 3: Predict on a New Dataset
 
-Run prediction against a preprocessed dataset. By default `INPUT_DIR` points to `./preproc_results` (the same directory produced by Step 1). Override it if you preprocessed a separate test dataset into a different directory (e.g., `./test_preproc_results`).
+Run prediction against a preprocessed dataset. By default `INPUT_DIR` points to `~/preproc_results` (the same directory produced by Step 1). Override it if you preprocessed a separate test dataset into a different directory (e.g., `~/test_preproc_results`).
 
 ```bash
 INPUT_DIR=~/preproc_results \
@@ -168,7 +168,7 @@ All scripts share these common variables:
 | `GENOME_BUILD` | `hg38` | Step 1 |
 | `META_FILE` | `~/overlap_full_epi_cellcano_train_meta.csv` | Step 2 |
 | `MODEL_PREFIX` | `full_epi_curated_human_atlas` | Steps 2, 3 |
-| `MODEL_ROOT` | `~/trained_model` | Step 2 |
+| `MODEL_ROOT` | `~/model` | Step 2 |
 | `MODEL_DIR` | `~/model/full_epi_curated_human_atlas` | Step 3 |
 | `TRAINED_MODEL_PATH` | auto-derived | Step 3 |
 
