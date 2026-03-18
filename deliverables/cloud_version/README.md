@@ -59,13 +59,11 @@ cloud_version/
 │   ├── sample1_fragments.tsv.gz
 │   └── sample2_fragments.tsv.gz
 ├── preproc_results/
-│   └── ArchR_genescore/
 │       ├── ArchR_genescore.mtx.gz
 │       ├── ArchR_genescore_barcodes.tsv
 │       └── ArchR_genescore_genes.tsv
 ├── overlap_full_epi_cellcano_train_meta.csv
 └── test_preproc_results/
-    └── ArchR_genescore/
         ├── ArchR_genescore.mtx.gz
         ├── ArchR_genescore_barcodes.tsv
         └── ArchR_genescore_genes.tsv
@@ -75,7 +73,7 @@ The training script does not create metadata for you. You must provide a metadat
 
 ## Step 0: Install Cellcano
 
-This script creates a conda environment named `cellcano` by default, installs the pinned Python/R dependencies, and installs the `Cellcano` Python package. It verifies the installation at the end.
+This script creates a conda environment named `cellcano` by default, installs the pinned Python/R/Bioconductor dependencies (including ArchR via bioconda), runs `r_packages.R` for any additional R packages, and installs the `Cellcano` Python package. It verifies the installation at the end.
 
 ```bash
 bash 00_install_cellcano.sh
@@ -92,8 +90,8 @@ ENV_NAME=cellcano PYTHON_VERSION=3.8 bash 00_install_cellcano.sh
 Run preprocessing on your raw fragment files directory:
 
 ```bash
-INPUT_DIR=./fragments \
-OUTPUT_DIR=./preproc_results \
+INPUT_DIR=~/fragments \
+OUTPUT_DIR=~/preproc_results \
 THREADS=16 \
 GENOME_BUILD=hg38 \
 bash 01_run_cellcano_preprocess.sh
@@ -107,23 +105,25 @@ What this step requires:
 
 Expected output:
 
-- `OUTPUT_DIR/ArchR_genescore`
+- `OUTPUT_DIR/ArchR_genescore.mtx.gz`
+- `OUTPUT_DIR/ArchR_genescore_barcodes.tsv`
+- `OUTPUT_DIR/ArchR_genescore_genes.tsv`
 
 ## Step 2: Train a Model
 
-Run training on the preprocessed `ArchR_genescore` directory plus your metadata CSV:
+Run training on the preprocessed results directory plus your metadata CSV:
 
 ```bash
-INPUT_DIR=./preproc_results/ArchR_genescore \
-META_FILE=./overlap_full_epi_cellcano_train_meta.csv \
+INPUT_DIR=~/preproc_results \
+META_FILE=~/overlap_full_epi_cellcano_train_meta.csv \
 MODEL_PREFIX=full_epi_curated_human_atlas \
-MODEL_ROOT=./model \
+MODEL_ROOT=~/trained_model \
 bash 02_run_cellcano_training.sh
 ```
 
 What this step requires:
 
-- `INPUT_DIR` must contain:
+- `INPUT_DIR` (the preprocessed results directory) must contain:
   - `ArchR_genescore.mtx.gz`
   - `ArchR_genescore_barcodes.tsv`
   - `ArchR_genescore_genes.tsv`
@@ -131,23 +131,23 @@ What this step requires:
 
 Expected output:
 
-- `./model/<MODEL_PREFIX>/`
+- `./trained_model/<MODEL_PREFIX>/`
 
 ## Step 3: Predict on a New Dataset
 
-Before prediction, preprocess the test dataset the same way as in Step 1 so you have another `ArchR_genescore` directory.
+Run prediction against a preprocessed dataset. By default `INPUT_DIR` points to `./preproc_results` (the same directory produced by Step 1). Override it if you preprocessed a separate test dataset into a different directory (e.g., `./test_preproc_results`).
 
 ```bash
-INPUT_DIR=./test_preproc_results/ArchR_genescore \
-MODEL_DIR=./model/full_epi_curated_human_atlas \
+INPUT_DIR=~/preproc_results \
+MODEL_DIR=~/model/full_epi_curated_human_atlas \
 MODEL_PREFIX=full_epi_curated_human_atlas \
-OUTPUT_DIR=./predictions \
+OUTPUT_DIR=~/predictions \
 bash 03_run_cellcano_predict.sh
 ```
 
 What this step requires:
 
-- `INPUT_DIR` must contain the three `ArchR_genescore` files.
+- `INPUT_DIR` must contain the three `ArchR_genescore` files directly (no subdirectory).
 - `MODEL_DIR` must contain the trained model file named `<MODEL_PREFIX>MLP_model`.
 
 Expected output:
@@ -159,18 +159,18 @@ Expected output:
 All scripts share these common variables:
 
 | Variable | Default | Used by |
-|---|---|---|
+| --- | --- | --- |
 | `ENV_NAME` | `cellcano` | All scripts |
 | `PYTHON_VERSION` | `3.8` | Step 0 only |
-| `INPUT_DIR` | varies per step | Steps 1, 2, 3 |
-| `OUTPUT_DIR` | varies per step | Steps 1, 3 |
+| `INPUT_DIR` | `~/fragments` (Step 1), `~/preproc_results` (Steps 2, 3) | Steps 1, 2, 3 |
+| `OUTPUT_DIR` | `~/preproc_results` (Step 1), `~/predictions` (Step 3) | Steps 1, 3 |
 | `THREADS` | `16` | Step 1 |
 | `GENOME_BUILD` | `hg38` | Step 1 |
-| `META_FILE` | `./overlap_full_epi_cellcano_train_meta.csv` | Step 2 |
+| `META_FILE` | `~/overlap_full_epi_cellcano_train_meta.csv` | Step 2 |
 | `MODEL_PREFIX` | `full_epi_curated_human_atlas` | Steps 2, 3 |
-| `MODEL_ROOT` | `./model` | Step 2 |
-| `MODEL_DIR` | `./model/full_epi_curated_human_atlas` | Step 3 |
-| `MODEL_PATH` | auto-derived | Step 3 |
+| `MODEL_ROOT` | `~/trained_model` | Step 2 |
+| `MODEL_DIR` | `~/model/full_epi_curated_human_atlas` | Step 3 |
+| `TRAINED_MODEL_PATH` | auto-derived | Step 3 |
 
 ## Common Failure Modes
 
@@ -184,7 +184,7 @@ All scripts share these common variables:
   Your fragment directory does not contain files matching `*fragments.tsv.gz`, `*fragments.tsv`, or `*.bam`.
 
 - `Missing required training input`
-  Preprocessing did not produce a complete `ArchR_genescore` output directory, or `INPUT_DIR` is pointing to the wrong location.
+  Preprocessing did not produce the expected `ArchR_genescore` output files, or `INPUT_DIR` is pointing to the wrong location.
 
 - `Trained model not found`
   Check `MODEL_DIR`, `MODEL_PREFIX`, and whether the training step completed successfully.
