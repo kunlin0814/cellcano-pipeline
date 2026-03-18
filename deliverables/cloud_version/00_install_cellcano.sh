@@ -99,11 +99,17 @@ SECONDS=0
   h5py=2.10.0 \
   rpy2 \
   numpy=1.19.2 \
-  protobuf=3.20.3
-# r-devtools, r-cairo, and ArchR are installed by renv::restore below
+  protobuf=3.20.3 \
+  r-devtools \
+  r-cairo \
+  bioconductor-rhdf5
+
+# Install ArchR separately via bioconda (requires its own channel prefix).
+"${INSTALLER}" install -y -c bioconda r-archr
+
 pip install --upgrade Cellcano
 
-# ── Install R packages directly via R (faster than conda for CRAN/Bioconductor) ─
+# ── Install any remaining R packages not available through conda ─────────────
 echo ""
 echo "Installing R packages from r_packages.R..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

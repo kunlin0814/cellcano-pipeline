@@ -1,23 +1,18 @@
 # r_packages.R
-# Install R packages via renv lock file when available,
-# falling back to direct CRAN/Bioconductor installs for anything not yet captured.
-#
-# To update the lock file after installing new packages in your R session:
-#   renv::snapshot(type = "explicit")
+# Install R packages not already provided by conda.
+# ArchR, r-devtools, r-cairo, and bioconductor-rhdf5 are installed via conda
+# in 00_install_cellcano.sh; this script handles any remaining packages.
 
-# ── Bootstrap renv from lock file ────────────────────────────────────────────
-script_dir <- dirname(sys.frame(1)$ofile)
-lockfile   <- file.path(script_dir, "renv.lock")
+installed <- rownames(installed.packages())
 
-if (!requireNamespace("renv", quietly = TRUE)) {
-  install.packages("renv", repos = "https://cloud.r-project.org", quiet = TRUE)
+if (!"BiocManager" %in% installed) {
+  install.packages("BiocManager", repos = "https://cloud.r-project.org", quiet = TRUE)
 }
 
-if (file.exists(lockfile)) {
-  message("Restoring R packages from renv.lock...")
-  renv::restore(lockfile = lockfile, prompt = FALSE)
-} else {
-  message("No renv.lock found, skipping restore.")
+# rhdf5 is installed via conda (bioconductor-rhdf5), but install as a fallback
+# in case the conda package did not land in the R library path.
+if (!"rhdf5" %in% installed) {
+  BiocManager::install("rhdf5", ask = FALSE, update = FALSE)
 }
 
 # BSgenome.Hsapiens.UCSC.hg38 is installed on demand by ArchR at first run.
