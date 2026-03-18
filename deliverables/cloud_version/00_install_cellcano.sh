@@ -83,29 +83,39 @@ fi
 
 conda activate "${ENV_NAME}"
 
+# Strict channel priority: solver only checks lower-priority channels when a
+# package is not found in a higher-priority one — significantly cuts solve time.
+conda config --env --set channel_priority strict
+
 # ── Install dependencies ────────────────────────────────────────────────────
 echo ""
 echo "Installing Cellcano dependencies..."
 SECONDS=0
 
+# Pass 1: Python / ML stack.
+# Solve tensorflow + its tightly-pinned numpy/protobuf/h5py constraints first,
+# isolated from the R packages so the search space stays manageable.
 #"${INSTALLER}" install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
 "${INSTALLER}" install -y \
   -c conda-forge \
-  -c bioconda \
   tensorflow=2.7.1 \
-  r-base=4.3 \
-  anndata=0.7.4 \
-  scanpy=1.8.2 \
-  h5py=2.10.0 \
-  rpy2 \
   numpy=1.19.2 \
   protobuf=3.20.3 \
+  h5py=2.10.0 \
+  anndata=0.7.4 \
+  scanpy=1.8.2
+
+# Pass 2: R / Bioconductor stack.
+# Solved separately so tensorflow's constraints don't inflate the R solve.
+"${INSTALLER}" install -y \
+  -c conda-forge \
+  -c bioconda \
+  r-base=4.3 \
   r-devtools \
   r-cairo \
-  bioconductor-rhdf5
-
-# Install ArchR separately via bioconda (requires its own channel prefix).
-"${INSTALLER}" install -y -c bioconda r-archr
+  rpy2 \
+  bioconductor-rhdf5 \
+  r-archr
 
 pip install --upgrade Cellcano
 

@@ -19,24 +19,33 @@ conda deactivate
 conda create -n cellcano python=3.8 -y
 mamba activate cellcano
 
-# Install the core Python, R, and Bioconductor dependencies.
+# Strict channel priority: solver only checks lower-priority channels when a
+# package is not found in a higher-priority one — significantly cuts solve time.
+conda config --env --set channel_priority strict
+
+# Pass 1: Python / ML stack.
+# Solve tensorflow + its tightly-pinned numpy/protobuf/h5py constraints first,
+# isolated from the R packages so the search space stays manageable.
+mamba install -y \
+  -c conda-forge \
+  tensorflow=2.7.1 \
+  numpy=1.19.2 \
+  protobuf=3.20.3 \
+  h5py=2.10.0 \
+  anndata=0.7.4 \
+  scanpy=1.8.2
+
+# Pass 2: R / Bioconductor stack.
+# Solved separately so tensorflow's constraints don't inflate the R solve.
 mamba install -y \
   -c conda-forge \
   -c bioconda \
-  anndata=0.7.4 \
-  scanpy=1.8.2 \
-  h5py=2.10.0 \
-  rpy2 \
-  numpy=1.19.2 \
-  protobuf=3.20.3 \
+  r-base=4.0 \
   r-devtools \
   r-cairo \
-  bioconductor-rhdf5
-
-# Install ArchR, TensorFlow, and the matching R runtime in separate steps.
-mamba install bioconda::r-archr -y
-conda install -c conda-forge tensorflow=2.7.1
-conda install -c conda-forge r-base=4.0
+  rpy2 \
+  bioconductor-rhdf5 \
+  r-archr
 
 # Install the Cellcano Python package itself.
 pip install Cellcano
