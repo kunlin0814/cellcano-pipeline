@@ -30,16 +30,16 @@ See each script's --help for the full list of variables.
 
 Common variables:
   ENV_NAME         conda environment name        (default: cellcano)
-  INPUT_DIR        fragment files for preprocess  (default: ./fragments)
-  META_FILE        training metadata CSV          (default: ./overlap_full_epi_cellcano_train_meta.csv)
-  MODEL_PREFIX     model name prefix              (default: Hu_pro_tumor)
+  INPUT_DIR        fragment files for preprocess  (default: ~/fragments)
+  META_FILE        training metadata CSV          (default: ~/overlap_full_epi_cellcano_train_meta.csv)
+  MODEL_PREFIX     model name prefix              (default: full_epi_curated_human_atlas)
   THREADS          threads for preprocessing      (default: 16)
   GENOME_BUILD     genome reference               (default: hg38)
 
 Example:
-  INPUT_DIR=./fragments \
-  META_FILE=./meta.csv \
-  MODEL_PREFIX=my_model \
+  INPUT_DIR=~/fragments \
+  META_FILE=~/overlap_full_epi_cellcano_train_meta.csv \
+  MODEL_PREFIX=full_epi_curated_human_atlas \
   bash run_pipeline.sh --skip-install
 HELP
   exit 0
