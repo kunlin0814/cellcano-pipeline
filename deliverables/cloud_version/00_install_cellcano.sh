@@ -128,11 +128,11 @@ else
   exit 1
 fi
 
-python -c "import Cellcano; print('  cellcano version:', cellcano.__version__)" 2>/dev/null \
+python -c "import Cellcano; print('  cellcano version:', Cellcano.__version__)" 2>/dev/null \
   || echo "  (could not print version, but CLI is available)"
 
 echo ""
 echo "============================================================"
-echo "  Installation complete!"
+echo "  Installation complete in ${SECONDS}s!"
 echo "  Next step:  bash 01_run_cellcano_preprocess.sh --help"
 echo "============================================================"
