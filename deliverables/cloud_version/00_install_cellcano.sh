@@ -88,21 +88,19 @@ echo ""
 echo "Installing Cellcano dependencies..."
 SECONDS=0
 
-"${INSTALLER}" install -y -c conda-forge tensorflow=2.7.1
-"${INSTALLER}" install -y -c conda-forge r-base=4.3
 #"${INSTALLER}" install -c conda-forge cudatoolkit=11.2 cudnn=8.1.0 -y
 "${INSTALLER}" install -y \
   -c conda-forge \
   -c bioconda \
+  tensorflow=2.7.1 \
+  r-base=4.3 \
   anndata=0.7.4 \
   scanpy=1.8.2 \
   h5py=2.10.0 \
   rpy2 \
   numpy=1.19.2 \
-  protobuf=3.20.3 \
-  r-devtools \
-  r-cairo
-"${INSTALLER}" install -y bioconda::r-archr
+  protobuf=3.20.3
+# r-devtools, r-cairo, and ArchR are installed by renv::restore below
 pip install --upgrade Cellcano
 
 # ── Install R packages directly via R (faster than conda for CRAN/Bioconductor) ─
