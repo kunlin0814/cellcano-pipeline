@@ -45,6 +45,14 @@ This script loads the trained model from Step 3 and runs predictions on a new ta
 
 ---
 
+## Citation
+
+This pipeline uses the **Cellcano** tool. If you use this workflow, please cite the original paper:
+
+Ma, W., Lu, J. & Wu, H. Cellcano: supervised cell type identification for single cell ATAC-seq data. *Nat Commun* **14**, 1864 (2023). [https://doi.org/10.1038/s41467-023-37439-3](https://doi.org/10.1038/s41467-023-37439-3)
+
+---
+
 ## Appendix: Modifying Cellcano Parameters
 
 If you need to change default Cellcano parameters (e.g., model hyperparameters, preprocessing thresholds), there are two options depending on how Cellcano is installed.

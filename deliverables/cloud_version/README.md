@@ -172,6 +172,12 @@ All scripts share these common variables:
 | `MODEL_DIR` | `~/model/full_epi_curated_human_atlas` | Step 3 |
 | `TRAINED_MODEL_PATH` | auto-derived | Step 3 |
 
+## Citation
+
+This pipeline uses the **Cellcano** tool. If you use this workflow, please cite the original paper:
+
+Ma, W., Lu, J. & Wu, H. Cellcano: supervised cell type identification for single cell ATAC-seq data. *Nat Commun* **14**, 1864 (2023). [https://doi.org/10.1038/s41467-023-37439-3](https://doi.org/10.1038/s41467-023-37439-3)
+
 ## Common Failure Modes
 
 - `conda: command not found`

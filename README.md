@@ -1,32 +1,55 @@
-# Cellcano
+# Cellcano Pipeline
 
-Cellcano training from human atlas reference dataset (download bed files from GEO).
+This repository contains orchestration scripts for running [Cellcano](https://github.com/marvinquiet/Cellcano) — a supervised cell type annotation tool for scATAC-seq data — across two deployment targets: HPC/SLURM and cloud/single-machine VMs.
 
-## Workflow Overview
+> **Note:** Cellcano is an external tool. This repository wraps it with preprocessing and job orchestration scripts. See [Citation](#citation) below.
 
-Steps 1–3 create the full training data from the human atlas.
-If you only need to subset some cell types for training, skip to steps 4–6.
+## Which Version to Use
+
+| Deployment | Use when... | Docs |
+| --- | --- | --- |
+| HPC/SLURM | Running on NIH Biowulf or any SLURM cluster with `lscratch` | [deliverables/hpc_version/README.md](deliverables/hpc_version/README.md) |
+| Cloud/VM | Running on a cloud VM or workstation without SLURM | [deliverables/cloud_version/README.md](deliverables/cloud_version/README.md) |
+
+## Pipeline Stages
+
+Both versions implement the same four-stage workflow:
+
+1. **Install** — conda environment with pinned dependencies (TF 2.7.1, scanpy, ArchR)
+2. **Preprocess** — fragment files → ArchR gene score matrices → sparse matrix export
+3. **Train** — `cellcano train` on gene score matrix + cell type metadata
+4. **Predict** — `cellcano predict` on new sample matrices
+
+## Training Data Workflow (Human Atlas Reference)
+
+Steps 1–3 build the full training dataset from the human atlas.
+If you only need a subset of cell types, skip to steps 4–6.
 
 1. Sort bed files with `swarm_prepare_frag.sh`
 2. Run `run_cellcano_preprocess_batch.sh`
-3. Use `merge_batch_cellcano.ipynb` to merge all results from step 2
-4. Use `extract_cell_type_data.R` to prepare metadata for selecting target cell types
-5. Use `cellcano_select_target_cell.ipynb` with the metatable from step 4 to select the target training dataset
+3. Use `merge_batch_cellcano.ipynb` to merge batch outputs from step 2
+4. Use `extract_cell_type_data.R` to prepare metadata for target cell type selection
+5. Use `cellcano_select_target_cell.ipynb` with the metatable from step 4 to subset the training dataset
 6. Run `run_cellcano_training.sh`
 
 ## Repository Structure
 
-```
+```text
 cellcano/
-├── deliverables/              # Production-ready pipeline scripts
-│   ├── 00–04_*.sh             # HPC/SLURM step-by-step scripts
-│   ├── README.md              # SLURM workflow docs
-│   └── cloud_version/         # Cloud/VM scripts + run_pipeline.sh orchestrator
-├── dev/                       # Development & data-preparation scripts
-│   ├── data_prep/             # R/Python scripts for metadata, cell selection, merging
-│   ├── hpc_scripts/           # SLURM shell scripts used during development
-│   └── misc/                  # Diagram generator, ArchR test data prep
+├── deliverables/
+│   ├── hpc_version/       # SLURM array jobs with lscratch staging
+│   │   └── README.md
+│   └── cloud_version/     # Single-machine orchestrator (run_pipeline.sh)
+│       └── README.md
+├── dev/                   # Development and data-preparation scripts
+│   ├── data_prep/         # R/Python scripts for metadata, cell selection, merging
+│   ├── hpc_scripts/       # SLURM shell scripts used during development
+│   └── misc/              # Diagram generator, ArchR test data prep
 └── README.md
 ```
 
-See `deliverables/README.md` and `deliverables/cloud_version/README.md` for detailed pipeline documentation.
+## Citation
+
+This pipeline uses the **Cellcano** tool. If you use this workflow, please cite the original paper:
+
+Ma, W., Lu, J. & Wu, H. Cellcano: supervised cell type identification for single cell ATAC-seq data. *Nat Commun* **14**, 1864 (2023). [https://doi.org/10.1038/s41467-023-37439-3](https://doi.org/10.1038/s41467-023-37439-3)
