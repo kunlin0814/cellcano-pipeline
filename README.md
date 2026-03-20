@@ -22,7 +22,11 @@ Both versions implement the same four-stage workflow:
 
 ## Training Data Workflow (Human Atlas Reference)
 
-Steps 1–3 build the full training dataset from the human atlas.
+The training data is derived from the human chromatin accessibility atlas published in:
+
+Zhang K, et al. A single-cell atlas of chromatin accessibility in the human genome. *Cell* **184**(24):5985–6001.e19 (2021). [https://doi.org/10.1016/j.cell.2021.10.024](https://doi.org/10.1016/j.cell.2021.10.024) PMID: 34774128
+
+BED files were downloaded from GEO and processed through the steps below.
 If you only need a subset of cell types, skip to steps 4–6.
 
 1. Sort bed files with `swarm_prepare_frag.sh`
@@ -50,6 +54,10 @@ cellcano/
 
 ## Citation
 
-This pipeline uses the **Cellcano** tool. If you use this workflow, please cite the original paper:
+**Cellcano tool** — please cite if you use this pipeline:
 
 Ma, W., Lu, J. & Wu, H. Cellcano: supervised cell type identification for single cell ATAC-seq data. *Nat Commun* **14**, 1864 (2023). [https://doi.org/10.1038/s41467-023-37439-3](https://doi.org/10.1038/s41467-023-37439-3)
+
+**Training data** — please cite if you use the human atlas reference dataset:
+
+Zhang K, et al. A single-cell atlas of chromatin accessibility in the human genome. *Cell* **184**(24):5985–6001.e19 (2021). [https://doi.org/10.1016/j.cell.2021.10.024](https://doi.org/10.1016/j.cell.2021.10.024) PMID: 34774128
